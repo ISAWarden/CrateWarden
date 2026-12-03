@@ -26,7 +26,7 @@ docker run --rm rustbuilder rustc --version
 ./test.sh rustbuilder
 ```
 
-The build downloads its dependencies and defaults to Rust `stable`. Pass `--build-arg RUST_TOOLCHAIN=<version>` to select another toolchain. The smoke test compiles and links the bundled Hello World project inside the builder for both musl targets with networking disabled. It checks that both targets build successfully.
+The build downloads its dependencies and defaults to Rust `stable`. Pass `--build-arg RUST_TOOLCHAIN=<version>` to select another toolchain. The smoke test builds both musl targets with networking disabled, then packages the binary matching the builder architecture into a temporary runtime image. The runtime container prints `Hello, world!`. The script removes the temporary runtime image and both test containers. You can reuse the same builder image for subsequent runs.
 
 ## Build a distroless application image
 

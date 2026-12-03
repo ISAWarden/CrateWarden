@@ -12,7 +12,7 @@ From the repository root, use a BuildKit-enabled Docker installation:
 
 ```sh
 bash -n build_musl.sh
-docker buildx build --load -f Builder.Dockerfile -t rustbuilder .
+docker buildx build --load -f CrateWarden.Dockerfile -t rustbuilder .
 docker run --rm rustbuilder rustc --version
 ./test.sh rustbuilder
 ```
@@ -24,7 +24,7 @@ The build downloads its dependencies and defaults to Rust `stable`. Pass `--buil
 This example uses the bundled Hello World project. Save the following as `Dockerfile` in the repository root. The builder runs on the build machine’s architecture, and `TARGETARCH` selects the musl target for the requested image platform. For example, on an x86-64 machine, Rust and the musl cross-linker run at native speed while producing an ARM64 executable. This avoids emulating an ARM64 build environment and is typically faster for CPU-intensive compilation. [Docker cross-compilation documentation](https://docs.docker.com/build/building/multi-platform/#cross-compilation)
 
 ```dockerfile
-FROM --platform=$BUILDPLATFORM public.ecr.aws/x1i4i6b9/rust-musl-cross-builder AS rust_builder
+FROM --platform=$BUILDPLATFORM public.ecr.aws/x1i4i6b9/isa-warden/crate-warden AS rust_builder
 WORKDIR /src
 COPY test_data/ ./
 

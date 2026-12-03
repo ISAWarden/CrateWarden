@@ -2,11 +2,11 @@
 
 ## Project Structure
 
-RustBuilder packages Rust and musl cross-compilers into a Docker image. The root-level `Builder.Dockerfile` builds GCC toolchains for `aarch64-unknown-linux-musl` and `x86_64-unknown-linux-musl`, then copies them into the final image under `/opt/x-tools`. The final stage installs the Rust targets and configures Cargo's target-specific linkers. The root-level `build_musl.sh` builds one target at a time from a pinned `musl-cross` revision. The smoke test uses a standalone Hello World Cargo project in `test_data`.
+RustBuilder packages Rust and musl cross-compilers into a Docker image. The root-level `CrateWarden.Dockerfile` builds GCC toolchains for `aarch64-unknown-linux-musl` and `x86_64-unknown-linux-musl`, then copies them into the final image under `/opt/x-tools`. The final stage installs the Rust targets and configures Cargo's target-specific linkers. The root-level `build_musl.sh` builds one target at a time from a pinned `musl-cross` revision. The smoke test uses a standalone Hello World Cargo project in `test_data`.
 
 ## Build and Development
 
-- `docker build -f Builder.Dockerfile -t rustbuilder .` builds the image locally. Use a BuildKit-enabled Docker installation for the cache mounts. The build downloads packages, toolchains, and upstream sources.
+- `docker build -f CrateWarden.Dockerfile -t rustbuilder .` builds the image locally. Use a BuildKit-enabled Docker installation for the cache mounts. The build downloads packages, toolchains, and upstream sources.
 - Add `--build-arg RUST_TOOLCHAIN=<version>` to the build command to select a Rust toolchain. The default is `stable`.
 - `docker run --rm rustbuilder rustc --version` checks the compiler version in the finished image.
 

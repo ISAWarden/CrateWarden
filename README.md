@@ -2,9 +2,10 @@
 
 CrateWarden helps you ship small, hardened Docker images for Rust applications. It packages Rust and musl cross-compilers for AMD64 (`x86_64-unknown-linux-musl`) and ARM64 (`aarch64-unknown-linux-musl`). A statically linked musl executable can run in a minimal container without a separate C library or dynamic loader.
 
-## Why musl and distroless?
+## Why Crate Warden?
 
-A multi-stage build keeps Cargo, compilers, and build dependencies in the builder and copies only the application binary into the distroless runtime. The resulting image is smaller and has fewer components that could contain vulnerabilities. Distroless images omit shells, package managers, and common system utilities, leaving attackers fewer built-in tools to download, install, or launch malware if they compromise the application. This reduces the attack surface and makes some attacks harder. A compromised application can still run malicious code. [Distroless documentation](https://github.com/GoogleContainerTools/distroless)
+- **More secure.** Static linking with musl lets your app run in a distroless image without a separate C library or dynamic loader. The distroless runtime also omits shells and package managers, reducing the attack surface. [Distroless documentation](https://github.com/GoogleContainerTools/distroless)
+- **Faster.** Rust and the cross-linker run at native speed on the build machine while targeting AMD64 or ARM64. This avoids the overhead of emulating the target architecture during compilation.
 
 ## Build and test CrateWarden
 
